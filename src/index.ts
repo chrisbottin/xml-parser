@@ -318,7 +318,7 @@ function eos(): boolean {
  * Check for `prefix`.
  */
 function is(prefix: string): boolean {
-    return 0 === parsingState.xml.indexOf(prefix);
+    return parsingState.xml.startsWith(prefix);
 }
 
 /**
