@@ -283,7 +283,8 @@ function text(): XmlParserNodeWrapper<XmlParserTextNode>|undefined {
 }
 
 function attribute(): XmlParserAttribute|undefined {
-    const m = match(/([^=]+)\s*=\s*("[^"]*"|'[^']*'|[^>\s]+)\s*/);
+    // const m = match(/([^=]+)\s*=\s*("[^"]*"|'[^']*'|[^>\s]+)\s*/);
+    const m = match(/^([^=]+)=\s*("[^"]*"|'[^']*'|[^>\s]+)\s*/);
     if (m) {
         return {
             name: m[1].trim(),

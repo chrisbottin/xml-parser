@@ -790,4 +790,23 @@ describe('XML Parser', function() {
         });
     });
 
+    describe('Performances', function() {
+
+        this.timeout(10_000);
+
+        it('parse attributes', function() {
+            for (const n of [1000, 1500, 2000, 3000]) {
+                const xml = '<a b' + ' '.repeat(n) + '></a>';
+                const time = Date.now();
+                try {
+                    xmlParser(xml);
+                } catch {
+                    // ignoring errors
+                }
+                assert.isBelow(Date.now() - time, 500);
+            }
+        });
+
+    });
+
 });
