@@ -129,7 +129,7 @@ function parseDocument(): XmlParserResult {
 }
 
 function processingInstruction(): XmlParserNodeWrapper<XmlParserProcessingInstructionNode>|undefined {
-    const m = match(/^<\?([\w-:.]+)\s*/);
+    const m = match(/^<\?([^?!</>\s]+)\s*/);
     if (!m) return;
 
     // tag
@@ -209,7 +209,7 @@ function element(matchRoot: boolean): XmlParserNodeWrapper<XmlParserElementNode>
             throw new ParsingError('Failed to parse XML', `Closing tag not matching "${closingTag}"`);
         }
     } else {
-        match(/^<\/[\p{L}\p{M}\w\-:.]+\s*>/u);
+        match(/^<\/[^?!</>\s]+\s*>/);
     }
 
     return {
