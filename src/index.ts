@@ -78,10 +78,12 @@ export class ParsingError extends Error {
     }
 }
 
-let parsingState: {
+type ParsingState = {
     xml: string;
     options: Required<XmlParserOptions>;
 };
+
+let parsingState: ParsingState;
 
 function nextChild() {
     return element(false) || text() || comment() || cdata() || processingInstruction();
@@ -331,6 +333,9 @@ function parseXml(xml: string, options: XmlParserOptions = {}): XmlParserResult 
 
     const filter: XmlParserOptions['filter'] = options.filter || (() => true);
 
+    // `filter` may itself call the parser, so the state of the outer call has to be restored
+    const previousState = parsingState;
+
     parsingState = {
         xml,
         options: {
@@ -340,7 +345,11 @@ function parseXml(xml: string, options: XmlParserOptions = {}): XmlParserResult 
         }
     };
 
-    return parseDocument();
+    try {
+        return parseDocument();
+    } finally {
+        parsingState = previousState;
+    }
 }
 
 if (typeof module !== 'undefined' && typeof exports === 'object') {

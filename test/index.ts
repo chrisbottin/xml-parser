@@ -790,6 +790,30 @@ describe('XML Parser', function() {
         });
     });
 
+    it('should support calling the parser from a filter', function() {
+        const embedded: string[] = [];
+        const node = xmlParser('<foo><![CDATA[<a/>]]><bar>x</bar><![CDATA[<b>]]><baz/></foo>', {
+            filter: (child) => {
+                if (child.type === 'CDATA') {
+                    const content = (child as any).content.slice(9, -3);
+                    try {
+                        embedded.push(xmlParser(content, {strictMode: true}).root.name);
+                    } catch {
+                        embedded.push('invalid');
+                    }
+                    return false;
+                }
+                return true;
+            }
+        });
+
+        assert.deepEqual(embedded, ['a', 'invalid']);
+        assert.deepEqual(node.root.children, [
+            {type: 'Element', name: 'bar', attributes: {}, children: [{type: 'Text', content: 'x'}]},
+            {type: 'Element', name: 'baz', attributes: {}, children: null}
+        ] as XmlParserElementNode[]);
+    });
+
     describe('Performances', function() {
 
         this.timeout(10_000);
