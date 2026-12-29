@@ -60,6 +60,25 @@ describe('XML Parser', function() {
             }
         });
 
+        it('should accept whitespace before the end of a closing tag', function() {
+            const node = xmlParser('<root><foo>bar</foo ></root\n>', {strictMode: true});
+
+            assert.deepEqual(node.root, {
+                type: 'Element',
+                name: 'root',
+                attributes: {},
+                children: [
+                    {type: 'Element', name: 'foo', attributes: {}, children: [{type: 'Text', content: 'bar'}]}
+                ]
+            } as XmlParserElementNode);
+        });
+
+        it('should still reject a closing tag that only starts with the element name', function() {
+            for (const xml of ['<foo>bar</foobar>', '<foo>bar</foo bar>', '<foo>bar</ foo>', '<foo>bar</foo']) {
+                assert.throws(() => xmlParser(xml, {strictMode: true}), ParsingError, 'Failed to parse XML');
+            }
+        });
+
         it('test 4 - strictMode ON', function() {
             try {
                 xmlParser('<root><content><p xml:space="preserve">This is <b>some</b> content.</contentXX></p>', {strictMode: true});
