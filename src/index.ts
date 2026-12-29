@@ -168,8 +168,6 @@ function element(matchRoot: boolean): XmlParserNodeWrapper<XmlParserElementNode>
         children: []
     };
 
-    const excluded = matchRoot ? false : parsingState.options.filter(node) === false;
-
     // attributes
     while (!(eos() || is('>') || is('?>') || is('/>'))) {
         const attr = attribute();
@@ -179,6 +177,8 @@ function element(matchRoot: boolean): XmlParserNodeWrapper<XmlParserElementNode>
             return;
         }
     }
+
+    const excluded = matchRoot ? false : parsingState.options.filter(node) === false;
 
     // self closing tag
     if (match(/^\s*\/>/)) {
