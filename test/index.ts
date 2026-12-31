@@ -337,6 +337,12 @@ describe('XML Parser', function() {
         });
     });
 
+    it('should support an attribute named __proto__', function() {
+        const {attributes} = xmlParser('<foo a="1" __proto__="2" b="3"/>').root;
+        assert.deepEqual(Object.entries(attributes), [['a', '1'], ['__proto__', '2'], ['b', '3']]);
+        assert.strictEqual(Object.getPrototypeOf(attributes), Object.prototype);
+    });
+
     it('should support tags with a dot', function() {
         const node = xmlParser('<root><c:Key.Columns><o:Column Ref="ol1"/></c:Key.Columns><c:Key.Columns><o:Column Ref="ol2"/></c:Key.Columns></root>');
         assert.deepEqual(node.root, {

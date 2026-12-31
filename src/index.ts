@@ -176,7 +176,17 @@ function element(matchRoot: boolean): XmlParserNodeWrapper<XmlParserElementNode>
     while (!(eos() || is('>') || is('?>') || is('/>'))) {
         const attr = attribute();
         if (attr) {
-            node.attributes[attr.name] = attr.value;
+            if (attr.name === '__proto__') {
+                // a plain assignment would call the `__proto__` setter and lose the attribute
+                Object.defineProperty(node.attributes, attr.name, {
+                    value: attr.value,
+                    configurable: true,
+                    enumerable: true,
+                    writable: true
+                });
+            } else {
+                node.attributes[attr.name] = attr.value;
+            }
         } else {
             return;
         }
