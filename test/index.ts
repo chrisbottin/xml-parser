@@ -484,6 +484,24 @@ describe('XML Parser', function() {
         })
     });
 
+    it('should support any XML name in closing tags', function() {
+        // U+00B7, U+0663 and U+1F600 are valid XML name characters, but neither letters nor marks
+        for (const name of ['a\u00B7b', 'a\u0663', '\u{1F600}']) {
+            assert.deepEqual(xmlParser(`<r><${name}>x</${name}></r>`).root.children, [
+                {type: 'Element', name, attributes: {}, children: [{type: 'Text', content: 'x'}]}
+            ] as XmlParserElementNode[]);
+        }
+    });
+
+    it('should support any XML name in processing instructions', function() {
+        for (const name of ['\u00E9t\u00E9', '\u8655\u7406', 'a\u00B7b']) {
+            const pi = {type: 'ProcessingInstruction', name, content: 'x="1"'};
+            const node = xmlParser(`<?xml version="1.0"?><?${name} x="1"?><r><?${name} x="1"?></r>`);
+            assert.deepEqual(node.children[0], pi as any);
+            assert.deepEqual(node.root.children, [pi] as any);
+        }
+    });
+
     it('should trim the input', function() {
         const node = xmlParser('   <foo></foo>   ');
         assert.deepEqual(node.root, {
