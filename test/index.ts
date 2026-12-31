@@ -781,6 +781,17 @@ describe('XML Parser', function() {
         });
     });
 
+    it('should pass the attributes of an element to the filter', function() {
+        const node = xmlParser('<foo><bar id="1">a</bar><bar id="2">b</bar><bar id="1"/><bar/></foo>', {
+            filter: (child) => (child as XmlParserElementNode).attributes?.id !== '1'
+        });
+
+        assert.deepEqual(node.root.children, [
+            {type: 'Element', name: 'bar', attributes: {id: '2'}, children: [{type: 'Text', content: 'b'}]},
+            {type: 'Element', name: 'bar', attributes: {}, children: null}
+        ] as XmlParserElementNode[]);
+    });
+
     it('should parse by filtering some nodes', function() {
 
         const node = xmlParser(`<?xml version="1.0" encoding="utf-8"?>
