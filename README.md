@@ -33,7 +33,8 @@ xmlParser(xml);
 {
     "declaration": {
         "type": "ProcessingInstruction",
-        "attributes": {"version": "1.0", "encoding": "utf-8"}
+        "name": "xml",
+        "content": "version=\"1.0\" encoding=\"utf-8\""
     },
     "root": {
         "type": "Element",
@@ -46,7 +47,7 @@ xmlParser(xml);
     },
     "children": [
         {"type": "Comment", "content": "<!-- Load the stylesheet -->"},
-        {"type": "ProcessingInstruction", "attributes": {"href": "foo.xsl", "type": "text/xsl"}},
+        {"type": "ProcessingInstruction", "name": "xml-stylesheet", "content": "href=\"foo.xsl\" type=\"text/xsl\""},
         {"type": "DocumentType", "content": "<!DOCTYPE foo SYSTEM \"foo.dtd\">"},
         {
             "type": "Element",
@@ -94,7 +95,8 @@ xmlParser(xml, {
 {
     "declaration": {
         "type": "ProcessingInstruction",
-        "attributes": {"version": "1.0", "encoding": "utf-8"}
+        "name": "xml",
+        "content": "version=\"1.0\" encoding=\"utf-8\""
     },
     "root": {
         "type": "Element",
