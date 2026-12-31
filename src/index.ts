@@ -343,6 +343,8 @@ function parseXml(xml: string, options: XmlParserOptions = {}): XmlParserResult 
 
 if (typeof module !== 'undefined' && typeof exports === 'object') {
     module.exports = parseXml;
+    // `module.exports` replaces the original exports, so the named export has to be added again
+    module.exports.ParsingError = ParsingError;
 }
 
 export default parseXml;
