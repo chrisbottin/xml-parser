@@ -202,11 +202,9 @@ function element(matchRoot: boolean): XmlParserNodeWrapper<XmlParserElementNode>
 
     // closing
     if (parsingState.options.strictMode) {
-        const closingTag = `</${node.name}>`;
-        if (parsingState.xml.startsWith(closingTag)) {
-            parsingState.xml = parsingState.xml.slice(closingTag.length);
-        } else {
-            throw new ParsingError('Failed to parse XML', `Closing tag not matching "${closingTag}"`);
+        const m = match(/^<\/([^?!</>\s]+)\s*>/);
+        if (!m || m[1] !== node.name) {
+            throw new ParsingError('Failed to parse XML', `Closing tag not matching "</${node.name}>"`);
         }
     } else {
         match(/^<\/[\p{L}\p{M}\w\-:.]+\s*>/u);
